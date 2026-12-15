@@ -1,0 +1,6 @@
+Part Code,Part Desc,Group,Brand,MPN,State,Qty On Hand,UOM,Price,Sharing,Safety Stock,Bore,OD,Width,Seal,Specs
+SP-6205-CLN,  SKF 6205-2RS1   Deep Groove Bearing  ,Deep Groove Bearing,SKF,6205-2RS1,Brand New,8 pcs,pcs,15.20,public,no,2.5 cm,5.2 cm,15 mm,2RS,bearing_type=DEEP_GROOVE_BALL;dynamic_load_kn=14.8 kN
+SP-MTR-55,Siemens 5.5kW 3-Ph Induction Motor,Motor,Siemens,1LE1-5.5,Unused,2,nos,635.00,partners,false,,,, ,"power_kw=7.37 HP;voltage_v=415VDC;phase=3-Ph;rpm=1450;frame_size=132S;mounting_type=B3;shaft_diameter_mm=38 mm"
+,Unnamed Faulty Row,Bearing,NTN,6204,New,-3,EA,10.00,public,no,20 mm,47 mm,14 mm,ZZ,
+SP-VALVE-ERR,Festo 5/2 Solenoid Valve G1/4,Pneumatic Valve,Festo,VUVG-B14,New,abc,EA,82.00,public,no,,,,,port_size_inch=1/4;way_position=5/2;coil_voltage_v=24VDC;max_pressure_bar=10 bar
+SP-6205-CLN,SKF 6205-2RS1 Deep Groove Bearing (Updated Batch),Bearing,SKF,6205-2RS1,New,10,EA,14.90,public,no,25 mm,52 mm,15 mm,2RS,bearing_type=DEEP_GROOVE_BALL

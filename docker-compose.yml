@@ -1,0 +1,24 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      DATABASE_URL: sqlite:////data/clusterrescue.db
+      SECRET_KEY: ${SECRET_KEY:-change-this-in-production}
+      ALLOW_SIMULATED_SEED: ${ALLOW_SIMULATED_SEED:-true}
+      ALLOWED_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+    volumes:
+      - clusterrescue_data:/data
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  clusterrescue_data:
