@@ -5,6 +5,7 @@ so users and admins can clearly distinguish simulated benchmark records from rea
 """
 
 import json
+from app.config import get_settings
 from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import select
@@ -259,6 +260,7 @@ def seed_database(db: Session, force: bool = False) -> dict[str, int]:
         db.flush()
         factories[key] = f
 
+    is_production = get_settings().environment.lower() == "production"
     pw_hash = hash_password(SIMULATED_DEMO_PASSWORD)
     users_spec = [
         ("operator@apex.sim", "Arjun Mehta", "FACTORY_OPERATOR", factories["apex"].id),
@@ -271,7 +273,14 @@ def seed_database(db: Session, force: bool = False) -> dict[str, int]:
     ]
     users_by_email: dict[str, User] = {}
     for email, name, role, fid in users_spec:
-        u = User(factory_id=fid, full_name=name, email=email, password_hash=pw_hash, role=role, is_active=True)
+        u = User(
+    factory_id=fid,
+    full_name=name,
+    email=email,
+    password_hash=pw_hash,
+    role=role,
+    is_active=not (is_production and role == "PLATFORM_ADMIN"),
+)
         db.add(u)
         db.flush()
         users_by_email[email] = u
