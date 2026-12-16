@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, Building2 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { ThemeToggle } from "../components/ui/ThemeToggle";
 
 export const RegisterFactoryPage: React.FC = () => {
   const { registerFactory } = useAuth();
@@ -51,9 +52,12 @@ export const RegisterFactoryPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-navy-950 px-4 py-10">
       <div className="mx-auto max-w-3xl rounded-2xl border border-slate-800 bg-navy-900 p-6 sm:p-8">
-        <Link to="/login" className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white">
-          <ArrowLeft className="h-3.5 w-3.5" /> Back to Sign In
-        </Link>
+        <div className="flex items-center justify-between gap-4">
+          <Link to="/login" className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white">
+            <ArrowLeft className="h-3.5 w-3.5" /> Back to Sign In
+          </Link>
+          <ThemeToggle />
+        </div>
 
         <div className="mt-4 flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-electric-600/20 border border-electric-500/40 text-electric-400">

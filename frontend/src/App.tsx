@@ -1,6 +1,7 @@
 import React from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import { ThemeProvider } from "./context/ThemeContext";
 import { AppShell } from "./components/layout/AppShell";
 import { LoginPage } from "./pages/LoginPage";
 import { RegisterFactoryPage } from "./pages/RegisterFactoryPage";
@@ -33,35 +34,37 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
 
 export function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterFactoryPage />} />
-          <Route
-            path="/"
-            element={
-              <ProtectedRoute>
-                <AppShell />
-              </ProtectedRoute>
-            }
-          >
-            <Route index element={<DashboardPage />} />
-            <Route path="inventory" element={<InventoryPage />} />
-            <Route path="inventory/upload" element={<InventoryUploadPage />} />
-            <Route path="breakdowns" element={<BreakdownsPage />} />
-            <Route path="breakdowns/:id" element={<BreakdownDetailPage />} />
-            <Route path="rfqs" element={<RfqQuotationsPage />} />
-            <Route path="sourcing" element={<SourcingQueuePage />} />
-            <Route path="map" element={<NetworkMapPage />} />
-            <Route path="factory" element={<FactoryProfilePage />} />
-            <Route path="plans" element={<SubscriptionPlansPage />} />
-            <Route path="admin" element={<AdminPage />} />
-          </Route>
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </BrowserRouter>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterFactoryPage />} />
+            <Route
+              path="/"
+              element={
+                <ProtectedRoute>
+                  <AppShell />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<DashboardPage />} />
+              <Route path="inventory" element={<InventoryPage />} />
+              <Route path="inventory/upload" element={<InventoryUploadPage />} />
+              <Route path="breakdowns" element={<BreakdownsPage />} />
+              <Route path="breakdowns/:id" element={<BreakdownDetailPage />} />
+              <Route path="rfqs" element={<RfqQuotationsPage />} />
+              <Route path="sourcing" element={<SourcingQueuePage />} />
+              <Route path="map" element={<NetworkMapPage />} />
+              <Route path="factory" element={<FactoryProfilePage />} />
+              <Route path="plans" element={<SubscriptionPlansPage />} />
+              <Route path="admin" element={<AdminPage />} />
+            </Route>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 

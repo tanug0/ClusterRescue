@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, Cpu, Lock, Mail, Wrench } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { SimulatedBadge } from "../components/ui/Badges";
+import { ThemeToggle } from "../components/ui/ThemeToggle";
 
 const SIMULATED_DEMO_ACCOUNTS = [
   { label: "Apex Operator (Requester)", email: "operator@apex.sim", role: "FACTORY_OPERATOR" },
@@ -48,7 +49,10 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-navy-950 flex flex-col justify-center px-4 py-12">
+    <div className="min-h-screen bg-navy-950 flex flex-col justify-center px-4 py-12 relative">
+      <div className="absolute top-4 right-4 sm:top-6 sm:right-6">
+        <ThemeToggle />
+      </div>
       <div className="mx-auto w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Brand & Value Panel */}
         <div className="lg:col-span-6 rounded-2xl border border-slate-800 bg-navy-900 p-8 flex flex-col justify-between">

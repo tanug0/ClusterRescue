@@ -361,7 +361,7 @@ export const DashboardPage: React.FC = () => {
           <div className="relative flex-1 min-h-[480px]">
             <Suspense
               fallback={
-                <div className="flex h-[480px] items-center justify-center bg-[#060a12] text-sm text-slate-400">
+                <div className="flex h-[480px] items-center justify-center bg-navy-950 text-sm text-slate-400">
                   Initializing 3D Industrial Cluster Digital Twin...
                 </div>
               }

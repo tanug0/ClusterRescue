@@ -3,6 +3,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 import { Box, Eye, RotateCw, ShieldAlert } from "lucide-react";
+import { useTheme } from "../../context/ThemeContext";
 import { isWebGLAvailable, ThreeErrorBoundary } from "./WebGLFallback";
 
 interface PartInspector3DProps {
@@ -273,6 +274,8 @@ export const PartInspector3D: React.FC<PartInspector3DProps> = ({
   matchTier,
   specsSummary,
 }) => {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
   const [autoRotate, setAutoRotate] = useState(true);
   const [wireframe, setWireframe] = useState(false);
   const webglOk = useMemo(() => isWebGLAvailable(), []);
@@ -327,11 +330,15 @@ export const PartInspector3D: React.FC<PartInspector3DProps> = ({
 
       {webglOk ? (
         <ThreeErrorBoundary fallback={fallbackView}>
-          <div className="h-52 w-full bg-gradient-to-b from-navy-950 to-navy-900">
+          <div
+            className={`h-52 w-full bg-gradient-to-b ${
+              isDark ? "from-navy-950 to-navy-900" : "from-slate-100 to-slate-200"
+            }`}
+          >
             <Canvas camera={{ position: [2.4, 1.8, 2.7], fov: 40 }} dpr={[1, 1.5]}>
-              <ambientLight intensity={0.65} />
-              <directionalLight position={[4, 6, 4]} intensity={1.4} />
-              <directionalLight position={[-4, -2, -3]} intensity={0.4} color="#3b82f6" />
+              <ambientLight intensity={isDark ? 0.65 : 0.95} />
+              <directionalLight position={[4, 6, 4]} intensity={1.45} />
+              <directionalLight position={[-4, -2, -3]} intensity={0.45} color="#3b82f6" />
               <RotatingPartStage
                 categoryCode={categoryCode}
                 partName={partName}
@@ -339,7 +346,10 @@ export const PartInspector3D: React.FC<PartInspector3DProps> = ({
                 autoRotate={autoRotate}
                 wireframe={wireframe}
               />
-              <gridHelper args={[6, 12, "#1e293b", "#0f172a"]} position={[0, -1.05, 0]} />
+              <gridHelper
+                args={[6, 12, isDark ? "#1e293b" : "#94a3b8", isDark ? "#0f172a" : "#cbd5e1"]}
+                position={[0, -1.05, 0]}
+              />
               <OrbitControls enablePan={false} minDistance={1.8} maxDistance={5.5} />
             </Canvas>
           </div>

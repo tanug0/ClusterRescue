@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { SimulatedBadge } from "../ui/Badges";
+import { ThemeToggle } from "../ui/ThemeToggle";
 
 export const AppShell: React.FC = () => {
   const { user, logout } = useAuth();
@@ -163,6 +164,7 @@ export const AppShell: React.FC = () => {
                 <SimulatedBadge /> Demo Cluster Session
               </span>
             )}
+            <ThemeToggle />
           </div>
         </header>
 

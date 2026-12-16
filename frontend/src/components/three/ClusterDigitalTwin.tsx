@@ -3,6 +3,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Html, Line, OrbitControls } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import * as THREE from "three";
+import { useTheme } from "../../context/ThemeContext";
 import type { BreakdownRequest, MapNode, MatchCandidate } from "../../types";
 import { ClusterFallbackSchematic, isWebGLAvailable, ThreeErrorBoundary } from "./WebGLFallback";
 
@@ -159,7 +160,8 @@ const CameraRig: React.FC<{
 const IndustrialRoadStrip: React.FC<{
   from: [number, number, number];
   to: [number, number, number];
-}> = ({ from, to }) => {
+  isDark: boolean;
+}> = ({ from, to, isDark }) => {
   const { center, length, angle } = useMemo(() => {
     const dx = to[0] - from[0];
     const dz = to[2] - from[2];
@@ -175,11 +177,11 @@ const IndustrialRoadStrip: React.FC<{
     <group position={center} rotation={[0, angle, 0]}>
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[length, 0.44]} />
-        <meshStandardMaterial color="#141c2c" roughness={0.95} />
+        <meshStandardMaterial color={isDark ? "#141c2c" : "#94a3b8"} roughness={0.95} />
       </mesh>
       <mesh position={[0, 0.005, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[length, 0.04]} />
-        <meshStandardMaterial color="#334155" roughness={0.9} />
+        <meshStandardMaterial color={isDark ? "#334155" : "#e2e8f0"} roughness={0.9} />
       </mesh>
     </group>
   );
@@ -246,6 +248,7 @@ const FactoryCampus: React.FC<{
   breakdownCode: string | null;
   breakdownPart: string | null;
   downtimeCostHr: number | null;
+  isDark: boolean;
   onSelect: () => void;
 }> = ({
   projected,
@@ -258,6 +261,7 @@ const FactoryCampus: React.FC<{
   breakdownCode,
   breakdownPart,
   downtimeCostHr,
+  isDark,
   onSelect,
 }) => {
   const { node, position, archetype } = projected;
@@ -310,13 +314,13 @@ const FactoryCampus: React.FC<{
       {/* Concrete Facility Pad */}
       <mesh receiveShadow position={[0, 0.05, 0]}>
         <boxGeometry args={[4.4, 0.1, 3.6]} />
-        <meshStandardMaterial color="#11192c" metalness={0.2} roughness={0.88} />
+        <meshStandardMaterial color={isDark ? "#11192c" : "#cbd5e1"} metalness={0.2} roughness={0.88} />
       </mesh>
 
       {/* Loading & Unloading Apron */}
       <mesh receiveShadow position={[0, 0.06, 1.55]}>
         <boxGeometry args={[2.2, 0.04, 0.55]} />
-        <meshStandardMaterial color="#1e293b" roughness={0.9} />
+        <meshStandardMaterial color={isDark ? "#1e293b" : "#94a3b8"} roughness={0.9} />
       </mesh>
 
       {/* Status Perimeter Ring */}
@@ -451,18 +455,18 @@ const FactoryCampus: React.FC<{
           }}
           className={`cursor-pointer select-none rounded-md border px-2 py-1 shadow-lg backdrop-blur-sm transition ${
             isAffected
-              ? "border-rose-500/80 bg-navy-950/95 text-white"
+              ? "border-rose-500/80 bg-navy-900/95 text-white"
               : isConfirmed
-              ? "border-cyan-400/80 bg-navy-950/95 text-white"
+              ? "border-cyan-400/80 bg-navy-900/95 text-white"
               : candidateTier === "EXACT_MATCH"
-              ? "border-emerald-500/80 bg-navy-950/95 text-white"
+              ? "border-emerald-500/80 bg-navy-900/95 text-white"
               : candidateTier === "POTENTIAL_ALTERNATIVE"
-              ? "border-amber-500/80 bg-navy-950/95 text-white"
+              ? "border-amber-500/80 bg-navy-900/95 text-white"
               : candidateTier === "INCOMPATIBLE"
-              ? "border-slate-600 bg-navy-950/85 text-slate-400"
+              ? "border-slate-600 bg-navy-900/90 text-slate-400"
               : isSelected
-              ? "border-electric-400 bg-navy-950/95 text-white"
-              : "border-slate-700/80 bg-navy-950/85 text-slate-200 hover:border-slate-500"
+              ? "border-electric-400 bg-navy-900/95 text-white"
+              : "border-slate-700/80 bg-navy-900/90 text-slate-200 hover:border-slate-500"
           }`}
           style={{ minWidth: "126px", maxWidth: "168px" }}
         >
@@ -524,6 +528,8 @@ export const ClusterDigitalTwin: React.FC<ClusterDigitalTwinProps> = ({
   onSelectFactory,
   onSelectCandidateByFactory,
 }) => {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
   const webglOk = useMemo(() => isWebGLAvailable(), []);
   const projectedNodes = useMemo(() => projectFactoriesToClusterGrid(nodes), [nodes]);
 
@@ -634,16 +640,16 @@ export const ClusterDigitalTwin: React.FC<ClusterDigitalTwinProps> = ({
 
   return (
     <ThreeErrorBoundary fallback={fallbackEl}>
-      <div className="h-[480px] w-full bg-[#060a12]">
+      <div className={`h-[480px] w-full ${isDark ? "bg-[#060a12]" : "bg-[#e8eef5]"}`}>
         <Canvas shadows dpr={[1, 1.5]} camera={{ position: [0, 22, 22], fov: 42 }}>
-          <color attach="background" args={["#060a12"]} />
-          <fog attach="fog" args={["#060a12", 30, 65]} />
+          <color attach="background" args={[isDark ? "#060a12" : "#e8eef5"]} />
+          <fog attach="fog" args={[isDark ? "#060a12" : "#e8eef5", 30, 65]} />
 
-          <ambientLight intensity={0.55} />
-          <hemisphereLight args={["#60a5fa", "#0f172a", 0.45]} />
+          <ambientLight intensity={isDark ? 0.55 : 0.85} />
+          <hemisphereLight args={[isDark ? "#60a5fa" : "#f8fafc", isDark ? "#0f172a" : "#94a3b8", isDark ? 0.45 : 0.6]} />
           <directionalLight
             position={[14, 22, 14]}
-            intensity={1.35}
+            intensity={isDark ? 1.35 : 1.5}
             castShadow
             shadow-mapSize={[1024, 1024]}
           />
@@ -651,13 +657,16 @@ export const ClusterDigitalTwin: React.FC<ClusterDigitalTwinProps> = ({
           {/* Industrial Cluster Ground Plane & Calibrated Grid */}
           <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow>
             <planeGeometry args={[68, 56]} />
-            <meshStandardMaterial color="#080d18" roughness={0.92} metalness={0.15} />
+            <meshStandardMaterial color={isDark ? "#080d18" : "#dde6f0"} roughness={0.92} metalness={0.12} />
           </mesh>
-          <gridHelper args={[48, 48, "#1e293b", "#11192c"]} position={[0, 0, 0]} />
+          <gridHelper
+            args={[48, 48, isDark ? "#1e293b" : "#94a3b8", isDark ? "#11192c" : "#cbd5e1"]}
+            position={[0, 0, 0]}
+          />
 
           {/* Internal Industrial Road Network */}
           {roadPairs.map((r) => (
-            <IndustrialRoadStrip key={`road-${r.key}`} from={r.from} to={r.to} />
+            <IndustrialRoadStrip key={`road-${r.key}`} from={r.from} to={r.to} isDark={isDark} />
           ))}
 
           {/* Factory Campuses */}
@@ -679,6 +688,7 @@ export const ClusterDigitalTwin: React.FC<ClusterDigitalTwinProps> = ({
                 breakdownCode={isAff && selectedBreakdown ? selectedBreakdown.request_code : null}
                 breakdownPart={isAff && selectedBreakdown ? selectedBreakdown.part_name_requested : null}
                 downtimeCostHr={isAff && selectedBreakdown ? selectedBreakdown.downtime_cost_per_hr : null}
+                isDark={isDark}
                 onSelect={() => {
                   onSelectFactory(fid);
                   if (tier && tier !== "INCOMPATIBLE") {

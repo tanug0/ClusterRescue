@@ -1,16 +1,17 @@
 import type { Config } from "tailwindcss";
 
 export default {
+  darkMode: "class",
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
         navy: {
-          950: "#070B14",
-          900: "#0D1322",
-          850: "#11192C",
-          800: "#131B2E",
-          700: "#1E293B",
+          950: "rgb(var(--navy-950) / <alpha-value>)",
+          900: "rgb(var(--navy-900) / <alpha-value>)",
+          850: "rgb(var(--navy-850) / <alpha-value>)",
+          800: "rgb(var(--navy-800) / <alpha-value>)",
+          700: "rgb(var(--navy-700) / <alpha-value>)",
         },
         electric: {
           400: "#60A5FA",

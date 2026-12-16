@@ -2,11 +2,41 @@
 @tailwind components;
 @tailwind utilities;
 
+:root,
+html.dark {
+  --navy-950: 7 11 20;
+  --navy-900: 13 19 34;
+  --navy-850: 17 25 44;
+  --navy-800: 19 27 46;
+  --navy-700: 30 41 59;
+  --app-bg: #070b14;
+  --app-text: #f1f5f9;
+  --scroll-track: #0d1322;
+  --scroll-thumb: #1e293b;
+  --scroll-thumb-hover: #334155;
+  --leaflet-bg: #070b14;
+}
+
+html.light {
+  --navy-950: 241 245 249;
+  --navy-900: 255 255 255;
+  --navy-850: 248 250 252;
+  --navy-800: 226 232 240;
+  --navy-700: 203 213 225;
+  --app-bg: #f1f5f9;
+  --app-text: #0f172a;
+  --scroll-track: #e2e8f0;
+  --scroll-thumb: #cbd5e1;
+  --scroll-thumb-hover: #94a3b8;
+  --leaflet-bg: #e2e8f0;
+}
+
 @layer base {
   body {
     font-family: "Inter", system-ui, -apple-system, sans-serif;
-    background-color: #070b14;
-    color: #f1f5f9;
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    transition: background-color 150ms ease, color 150ms ease;
   }
 
   ::-webkit-scrollbar {
@@ -14,22 +44,177 @@
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #0d1322;
+    background: var(--scroll-track);
   }
   ::-webkit-scrollbar-thumb {
-    background: #1e293b;
+    background: var(--scroll-thumb);
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #334155;
+    background: var(--scroll-thumb-hover);
   }
 }
 
 .leaflet-container {
-  background: #070b14;
+  background: var(--leaflet-bg);
   font-family: "Inter", system-ui, sans-serif;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   Global Light-Mode Industrial B2B Palette Mapping
+   Preserves Dark Mode pixel-for-pixel while ensuring accessible Light Mode
+   contrast across all pages, tables, forms, badges, modals, and drawers.
+   ============================================================================ */
+html.light .text-white {
+  color: #0f172a;
+}
+
+/* Preserve white text on solid saturated action buttons & dark modal overlays */
+html.light .bg-electric-600.text-white,
+html.light .bg-electric-600 .text-white,
+html.light .bg-emerald-600.text-white,
+html.light .bg-emerald-600 .text-white,
+html.light .bg-cyan-600.text-white,
+html.light .bg-cyan-600 .text-white,
+html.light .bg-rose-600.text-white,
+html.light .bg-rose-600 .text-white {
+  color: #ffffff;
+}
+
+html.light .bg-amber-500.text-navy-950 {
+  color: #070b14;
+}
+
+html.light .text-slate-100 {
+  color: #0f172a;
+}
+html.light .text-slate-200 {
+  color: #1e293b;
+}
+html.light .text-slate-300 {
+  color: #334155;
+}
+html.light .text-slate-400 {
+  color: #475569;
+}
+html.light .text-slate-500 {
+  color: #64748b;
+}
+
+html.light .hover\:text-white:hover {
+  color: #0f172a;
+}
+html.light .bg-electric-600.hover\:text-white:hover,
+html.light .bg-emerald-600.hover\:text-white:hover {
+  color: #ffffff;
+}
+
+/* Crisp industrial light borders & table dividers */
+html.light .border-slate-800,
+html.light .border-slate-800\/90,
+html.light .border-slate-800\/80 {
+  border-color: #e2e8f0;
+}
+html.light .border-slate-700,
+html.light .border-slate-700\/80,
+html.light .border-slate-600 {
+  border-color: #cbd5e1;
+}
+html.light .hover\:border-slate-700:hover,
+html.light .hover\:border-slate-600:hover,
+html.light .hover\:border-slate-500:hover {
+  border-color: #94a3b8;
+}
+html.light .divide-slate-800 > :not([hidden]) ~ :not([hidden]),
+html.light .divide-slate-800\/80 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #e2e8f0;
+}
+
+/* Neutral secondary pills/buttons/hover surfaces */
+html.light .bg-slate-800 {
+  background-color: #e2e8f0;
+}
+html.light .bg-slate-800\/60 {
+  background-color: rgba(226, 232, 240, 0.75);
+}
+html.light .hover\:bg-slate-800:hover,
+html.light .hover\:bg-slate-800\/60:hover {
+  background-color: #e2e8f0;
+}
+
+/* Accessible semantic text colors on light backgrounds */
+html.light .text-electric-300,
+html.light .text-electric-400 {
+  color: #1d4ed8;
+}
+html.light .text-emerald-200,
+html.light .text-emerald-300,
+html.light .text-emerald-400 {
+  color: #047857;
+}
+html.light .text-amber-100,
+html.light .text-amber-100\/90,
+html.light .text-amber-200,
+html.light .text-amber-200\/90,
+html.light .text-amber-300,
+html.light .text-amber-300\/90,
+html.light .text-amber-400 {
+  color: #b45309;
+}
+html.light .text-rose-100,
+html.light .text-rose-200,
+html.light .text-rose-300,
+html.light .text-rose-400 {
+  color: #be123c;
+}
+html.light .text-cyan-300,
+html.light .text-cyan-400 {
+  color: #0e7490;
+}
+
+/* Semantic badge/banner border visibility in light mode */
+html.light .border-amber-500\/30,
+html.light .border-amber-500\/35,
+html.light .border-amber-500\/40 {
+  border-color: rgba(217, 119, 6, 0.4);
+}
+html.light .border-emerald-500\/35,
+html.light .border-emerald-500\/40 {
+  border-color: rgba(5, 150, 105, 0.4);
+}
+html.light .border-rose-500\/35,
+html.light .border-rose-500\/40 {
+  border-color: rgba(225, 29, 72, 0.4);
+}
+html.light .border-electric-500\/30,
+html.light .border-electric-500\/40 {
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+/* Inputs, textareas, selects, focus states & placeholders */
+html.light input,
+html.light select,
+html.light textarea {
+  color-scheme: light;
+}
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #94a3b8;
+}
+html.light input:focus,
+html.light select:focus,
+html.light textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+/* Subtle elevation shadow on light cards so white-on-slate pops cleanly */
+html.light .rounded-xl.border-slate-800,
+html.light .rounded-2xl.border-slate-800 {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
